@@ -11,12 +11,12 @@
 
 Une ligne par demande.
 
-| N°  | Date       | Outil  | Demande (résumé)                                                         | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
-| --- | ---------- | ------ | ------------------------------------------------------------------------ | ------------------------------------------------ | ------------------ | -------------- |
-| 1   | 2026-12-18 | Claude | Corrige les regles R3 et R4                                              | garder                                           | oui                | c15b23a        |
-| 2   | 2026-12-18 | Claude | Verification table menu et reservation                                   | garder                                           | oui                | aa5993e        |
-| 3   | 2026-12-18 | Claude | Est ce que R1 R2 marche                                                  |                                                  | oui                |                |
-| 4   | 2026       | Claude | st R2 : les dates sont incorrectes. mais pas Accepté — montant 90 000 Ar | garder                                           |                    | 9ccc511        |
+| N°  | Date             | Outil  | Demande (résumé)                                                         | Réponse : gardée, modifiée ou rejetée (pourquoi)                     | Vérification faite | Hash du commit |
+| --- | ---------------- | ------ | ------------------------------------------------------------------------ | -------------------------------------------------------------------- | ------------------ | -------------- |
+| 1   | 2026-12-18 14:54 | Claude | Corrige les regles R3 et R4                                              | Gardée : les tests ont confirmé le fonctionnement de R3 et R4.       | oui                | c15b23a        |
+| 2   | 2026-12-18 14:11 | Claude | Verification table menu et reservation                                   | Gardée : les tables contenaient les données attendues.               | oui                | aa5993e        |
+| 3   | 2026-12-18 14:58 | Claude | Est ce que R1 R2 marche                                                  | Modifiée : les réponses de réflexion du niveau 1 ont été complétées. | oui                |                |
+| 4   | 2026-12-18 15:47 | Claude | st R2 : les dates sont incorrectes. mais pas Accepté — montant 90 000 Ar | Gardée : le test a confirmé la date et le montant attendus.          | oui                | 9ccc511        |
 
 ## Bilan personnel
 
