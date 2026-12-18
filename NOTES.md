@@ -39,11 +39,11 @@ $pdo = Database::connexion();
 
 $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
 $stmt->execute([':code' => $menu]);
-$prix = $stmt->fetchColumn();        // false si aucune ligne
+$prix = $stmt->fetchColumn();
 
 $stmt = $pdo->prepare('SELECT * FROM reservations WHERE id = :id');
 $stmt->execute([':id' => $id]);
-$ligne = $stmt->fetch();             // tableau, ou false si aucune ligne
+$ligne = $stmt->fetch();
 ```
 
 - `INSERT` et `UPDATE` : même principe, avec `execute([...])`. `$pdo->lastInsertId()` donne le numéro créé.
@@ -80,7 +80,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+R1 et R2 sont vérifiées dans l’ordre avant R3 et R4 dans la route POST /reserver.
+R3 calcule l’écart entre la date du jour et le premier jour de la période.
+R4 parcourt chaque jour de la période et additionne les couverts des réservations confirmées.
 
 ---
 
@@ -88,9 +90,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur améliorent l’expérience, mais ils peuvent être contournés ou désactivés. Le PHP reste nécessaire pour contrôler réellement les données reçues sur le serveur.
+2. La règle est appliquée dans le calcul R4 avec le filtre `statut = 'confirmee'`. Une réservation annulée est ignorée, sinon Mme Hanta pourrait recevoir des refus injustifiés parce que des places déjà libérées seraient comptées.
+3. L’ordre fixe garantit un seul message prévisible. Par exemple, un nom absent avec une date fin avant début et un début trop proche déclenchera R1 en premier.
 
 ### Niveau 2
 
