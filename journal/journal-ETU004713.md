@@ -14,8 +14,8 @@ Une ligne par tâche (ou par correction importante).
 
 | Date       | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 | ---------- | ----- | -------------- | ------------------------------- | ---------------------------------------- |
-| 18/12/2026 | T1    |                |                                 |                                          |
-|            |       |                |                                 |                                          |
+| 18/12/2026 | T1    | 67ed8db        | N1-01,N1-02,N1-03,N1-14,N1-22   | B                                        |
+| 18/12/2026 | T2    | 67ed8db        | N1-04,N1-05,N1-06,N1-16,N1-20   | B                                        |
 |            |       |                |                                 |                                          |
 
 ## Difficultés rencontrées
