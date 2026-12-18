@@ -266,18 +266,18 @@ Pour annuler une réservation, on indique son numéro et la date du jour. L'éca
 
 Chaque numéro de réservation ne peut être annulé qu'une fois : relancez `php bin/init-db.php` pour rejouer un cas. Le cas N2-14 utilise une autre date du jour, indiquée dans l'entrée.
 
-| N° | Cas | Entrée | Résultat attendu |
-|---|---|---|---|
-| N2-10 | R8 · 8 jours avant le début | annuler la réservation n° 1 ; date du jour « 2026-03-02 » | Accepté — remboursement 648 000 Ar (100 %) |
-| N2-11 | R8 · Limite : 7 jours avant le début | annuler la réservation n° 6 ; date du jour « 2026-03-02 » | Accepté — remboursement 120 000 Ar (100 %) |
-| N2-12 | R8 · 6 jours avant le début | annuler la réservation n° 7 ; date du jour « 2026-03-02 » | Accepté — remboursement 30 000 Ar (50 %) |
-| N2-13 | R8 · Limite : 3 jours avant le début | annuler la réservation n° 8 ; date du jour « 2026-03-02 » | Accepté — remboursement 27 000 Ar (50 %) |
-| N2-14 | R8 · 5 jours avant le début (date du jour 2026-03-06) | annuler la réservation n° 2 ; date du jour « 2026-03-06 » | Accepté — remboursement 202 500 Ar (50 %) |
-| N2-15 | R8 · Limite : 2 jours avant le début | annuler la réservation n° 3 ; date du jour « 2026-03-02 » | Accepté — remboursement 0 Ar (0 %) |
-| N2-16 | R8 · Le jour du début | annuler la réservation n° 9 ; date du jour « 2026-03-02 » | Accepté — remboursement 0 Ar (0 %) |
-| N2-17 | R8 · Réservation déjà commencée | annuler la réservation n° 5 ; date du jour « 2026-03-02 » | Refusé — R8 |
-| N2-18 | R8 · Réservation déjà annulée | annuler la réservation n° 4 ; date du jour « 2026-03-02 » | Refusé — R8 |
-| N2-19 | R8 · Numéro de réservation inconnu | annuler la réservation n° 99 ; date du jour « 2026-03-02 » | Refusé — R8 |
+| N°    | Cas                                                   | Entrée                                                     | Résultat attendu                           |
+| ----- | ----------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------ |
+| N2-10 | R8 · 8 jours avant le début                           | annuler la réservation n° 1 ; date du jour « 2026-03-02 »  | Accepté — remboursement 648 000 Ar (100 %) |
+| N2-11 | R8 · Limite : 7 jours avant le début                  | annuler la réservation n° 6 ; date du jour « 2026-03-02 »  | Accepté — remboursement 120 000 Ar (100 %) |
+| N2-12 | R8 · 6 jours avant le début                           | annuler la réservation n° 7 ; date du jour « 2026-03-02 »  | Accepté — remboursement 30 000 Ar (50 %)   |
+| N2-13 | R8 · Limite : 3 jours avant le début                  | annuler la réservation n° 8 ; date du jour « 2026-03-02 »  | Accepté — remboursement 27 000 Ar (50 %)   |
+| N2-14 | R8 · 5 jours avant le début (date du jour 2026-03-06) | annuler la réservation n° 2 ; date du jour « 2026-03-06 »  | Accepté — remboursement 202 500 Ar (50 %)  |
+| N2-15 | R8 · Limite : 2 jours avant le début                  | annuler la réservation n° 3 ; date du jour « 2026-03-02 »  | Accepté — remboursement 0 Ar (0 %)         |
+| N2-16 | R8 · Le jour du début                                 | annuler la réservation n° 9 ; date du jour « 2026-03-02 »  | Accepté — remboursement 0 Ar (0 %)         |
+| N2-17 | R8 · Réservation déjà commencée                       | annuler la réservation n° 5 ; date du jour « 2026-03-02 »  | Refusé — R8                                |
+| N2-18 | R8 · Réservation déjà annulée                         | annuler la réservation n° 4 ; date du jour « 2026-03-02 »  | Refusé — R8                                |
+| N2-19 | R8 · Numéro de réservation inconnu                    | annuler la réservation n° 99 ; date du jour « 2026-03-02 » | Refusé — R8                                |
 
 ### Questions de réflexion (niveau 2)
 
