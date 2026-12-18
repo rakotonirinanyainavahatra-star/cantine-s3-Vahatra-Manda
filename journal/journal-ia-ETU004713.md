@@ -11,10 +11,10 @@
 
 Une ligne par demande.
 
-| N°  | Date       | Outil  | Demande (résumé)                                           | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
-| --- | ---------- | ------ | ---------------------------------------------------------- | ------------------------------------------------ | ------------------ | -------------- |
-| 1   | 18/12/2026 | claude | aide pour lire les champs du formulaires                   | gardee                                           | oui                | 67ed8db        |
-| 2   | 18/12/2026 | claude | aide pour creer la route POST /annuler/@id qui applique R8 | gardee                                           | oui                |                |
+| N°  | Date       | Outil  | Demande (résumé)                           | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
+| --- | ---------- | ------ | ------------------------------------------ | ------------------------------------------------ | ------------------ | -------------- |
+| 1   | 18/12/2026 | claude | aide pour lire les champs du formulaires   | gardee                                           | oui                | 67ed8db        |
+| 2   | 18/12/2026 | claude | aide pour resoudre Route POST /annuler/@id | gardee                                           | oui                | faba29b        |
 
 ## Bilan personnel
 
