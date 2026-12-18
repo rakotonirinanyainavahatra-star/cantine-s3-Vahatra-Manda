@@ -43,4 +43,30 @@ final class Cantine
         return (int) $stmt->fetchColumn();
     }
 
+    public static function calculerMontant(
+        int $couverts,
+        int $jours,
+        int $prixCouvert,
+        DateTimeImmutable $dateJour,
+        DateTimeImmutable $dateDebut
+    ): int {
+        $repas = $couverts * $jours;
+        $montant = $repas * $prixCouvert;
+
+        $ecart = self::ecart($dateJour, $dateDebut);
+        if ($ecart >= 2 && $ecart <= 4) {
+            $montant += intdiv($montant * 10, 100);
+        }
+
+        if ($repas >= 100) {
+            $montant -= intdiv($montant * 10, 100);
+        }
+
+        $reste = $montant % 100;
+        if ($reste !== 0) {
+            $montant += 100 - $reste;
+        }
+
+        return $montant;
+    }
 }

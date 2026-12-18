@@ -48,9 +48,10 @@ Flight::route('POST /reserver', function () {
     $couvertsValides = preg_match('/\A[0-9]+\z/D', $couvertsTexte) === 1;
     $couverts = $couvertsValides ? (int) $couvertsTexte : 0;
 
-    $stmtMenu = $pdo->prepare('SELECT code FROM menus WHERE code = :code');
+    $stmtMenu = $pdo->prepare('SELECT code, prix FROM menus WHERE code = :code');
     $stmtMenu->execute([':code' => $menu]);
-    $menuExiste = $stmtMenu->fetchColumn() !== false;
+    $menuRow = $stmtMenu->fetch();
+    $menuExiste = $menuRow !== false;
 
     if (mb_strlen($client) < 1
         || mb_strlen($client) > 40
@@ -151,12 +152,21 @@ Flight::route('POST /reserver', function () {
         }
     }
 
+    // R5, R6 et R7 : prix de base, majoration, remise et arrondi.
+    $montant = Cantine::calculerMontant(
+        $couverts,
+        $duree,
+        (int) $menuRow['prix'],
+        $jour,
+        $debut
+    );
+
     $insert = $pdo->prepare(<<<'SQL'
         INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut,
              date_reservation, date_annulation, remboursement)
         VALUES
-            (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee',
+            (:client, :menu, :couverts, :date_debut, :date_fin, :montant, 'confirmee',
              :date_jour, NULL, 0)
         SQL);
     $insert->execute([
@@ -165,13 +175,14 @@ Flight::route('POST /reserver', function () {
         ':couverts' => $couverts,
         ':date_debut' => $dateDebut,
         ':date_fin' => $dateFin,
+        ':montant' => $montant,
         ':date_jour' => $dateJour,
     ]);
 
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' => 'Réservation enregistrée.',
+        'message' => 'Réservation enregistrée — montant ' . number_format($montant, 0, '', ' ') . ' Ar.',
         'type' => 'succes',
         'saisie' => [],
         'dateJour' => $dateJour,

@@ -15,6 +15,7 @@ Une ligne par demande.
 | --- | ---------- | ------ | -------------------------------------- | ------------------------------------------------ | ------------------ | -------------- |
 | 1   | 2026-12-18 | Claude | Corrige les regles R3 et R4            | garder                                           |                    | c15b23a        |
 | 2   | 2026-12-18 | Claude | Verification table menu et reservation | garder                                           |                    | aa5993e        |
+| 3   | 2026-12-18 | Claude | Est ce que R1 R2 marche                |                                                  |                    |                |
 
 ## Bilan personnel
 
