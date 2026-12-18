@@ -11,10 +11,11 @@
 
 Une ligne par demande.
 
-| N°  | Date       | Outil  | Demande (résumé)                           | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
-| --- | ---------- | ------ | ------------------------------------------ | ------------------------------------------------ | ------------------ | -------------- |
-| 1   | 18/12/2026 | claude | aide pour lire les champs du formulaires   | gardee                                           | oui                | 67ed8db        |
-| 2   | 18/12/2026 | claude | aide pour resoudre Route POST /annuler/@id | gardee                                           | oui                | faba29b        |
+| N°  | Date             | Outil  | Demande (résumé)                              | Réponse : gardée, modifiée ou rejetée (pourquoi)                                                               | Vérification faite             | Hash du commit |
+| --- | ---------------- | ------ | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------ | -------------- |
+| 1   | 18/12/2026 14:03 | claude | aide pour lire les champs du formulaires      | Gardee :Meme methode que l'aide-memoire de NOTES.md (Flight::request()->data->getData())                       | Oui : essai dans le navigateur | 67ed8db        |
+| 2   | 18/12/2026 14:31 | claude | Aide pour résoudre la route POST /annuler/@id | Gardee: Elle utilise bien l'identifiant donne dans l'adresse (/annuler/6 donne '6'), comme dans l'aide-memoire | oui                            | faba29b        |
+|     |                  |        |                                               |                                                                                                                |                                |                |
 
 ## Bilan personnel
 
