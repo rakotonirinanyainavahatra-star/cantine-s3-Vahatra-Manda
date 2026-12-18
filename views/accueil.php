@@ -90,7 +90,7 @@ $dateJour = $dateJour ?? '2026-03-02';
         <thead>
             <tr>
                 <th>N°</th><th>Client</th><th>Menu</th><th>Couverts / jour</th>
-                <th>Période</th><th>Montant</th><th>Statut</th><th>Remboursé</th><th>Annuler</th>
+                <th>Période</th><th>Montant</th><th>Statut</th><th>Remboursé</th>
             </tr>
         </thead>
         <tbody>
@@ -104,14 +104,6 @@ $dateJour = $dateJour ?? '2026-03-02';
                     <td class="nombre"><?= $ariary($r['montant']) ?></td>
                     <td><?= $e($r['statut']) ?></td>
                     <td class="nombre"><?= $r['statut'] === 'annulee' ? $ariary($r['remboursement']) : '' ?></td>
-                    <td>
-                        <?php if ($r['statut'] === 'confirmee'): ?>
-                            <form class="annuler" method="post" action="/annuler/<?= $e($r['id']) ?>">
-                                <input type="text" name="date_jour" value="<?= $e($dateJour) ?>" aria-label="Date du jour">
-                                <button type="submit">Annuler</button>
-                            </form>
-                        <?php endif; ?>
-                    </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

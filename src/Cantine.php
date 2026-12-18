@@ -43,28 +43,4 @@ final class Cantine
         return (int) $stmt->fetchColumn();
     }
 
-    public static function montant(
-        int $couverts,
-        int $jours,
-        int $prixDuCouvert,
-        DateTimeImmutable $dateJour,
-        DateTimeImmutable $dateDebut
-    ): int {
-        $base = $couverts * $jours * $prixDuCouvert;
-        $ecart = self::ecart($dateJour, $dateDebut);
-
-        $apresMajoration = $base;
-        if ($ecart >= 2 && $ecart <= 4) {
-            $apresMajoration += intdiv($base * 10, 100);
-        }
-
-        $repas = $couverts * $jours;
-        $apresRemise = $apresMajoration;
-        if ($repas >= 100) {
-            $apresRemise -= intdiv($apresMajoration * 10, 100);
-        }
-
-        $reste = $apresRemise % 100;
-        return $reste === 0 ? $apresRemise : $apresRemise + (100 - $reste);
-    }
 }
