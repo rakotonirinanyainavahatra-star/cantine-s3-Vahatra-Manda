@@ -189,4 +189,90 @@ Flight::route('POST /reserver', function () {
     ]);
 });
 
+// Annule une réservation et calcule son remboursement selon la règle R8.
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Database::connexion();
+    $donnees = Flight::request()->data->getData();
+    $dateJourTexte = (string) ($donnees['date_jour'] ?? '2026-03-02');
+
+    $stmtReservation = $pdo->prepare('SELECT * FROM reservations WHERE id = :id');
+    $stmtReservation->execute([':id' => $id]);
+    $reservation = $stmtReservation->fetch();
+
+    $jour = Cantine::dateValide($dateJourTexte);
+
+    if ($reservation === false
+        || $jour === null
+        || $reservation['statut'] === 'annulee'
+    ) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'R8 : réservation inconnue, déjà annulée ou date du jour invalide.',
+            'type' => 'erreur',
+            'saisie' => [],
+            'dateJour' => $dateJourTexte,
+        ]);
+        return;
+    }
+
+    $debut = Cantine::dateValide((string) $reservation['date_debut']);
+    if ($debut === null) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'R8 : date de début de la réservation invalide.',
+            'type' => 'erreur',
+            'saisie' => [],
+            'dateJour' => $dateJourTexte,
+        ]);
+        return;
+    }
+
+    $ecart = Cantine::ecart($jour, $debut);
+    if ($ecart < 0) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'R8 : la réservation a déjà commencé.',
+            'type' => 'erreur',
+            'saisie' => [],
+            'dateJour' => $dateJourTexte,
+        ]);
+        return;
+    }
+
+    $pourcentage = 0;
+    if ($ecart >= 7) {
+        $pourcentage = 100;
+    } elseif ($ecart >= 3) {
+        $pourcentage = 50;
+    }
+
+    $montant = (int) $reservation['montant'];
+    $remboursement = intdiv($montant * $pourcentage, 100);
+
+    $stmtAnnulation = $pdo->prepare(<<<'SQL'
+        UPDATE reservations
+        SET statut = 'annulee',
+            date_annulation = :date_annulation,
+            remboursement = :remboursement
+        WHERE id = :id
+        SQL);
+    $stmtAnnulation->execute([
+        ':date_annulation' => $dateJourTexte,
+        ':remboursement' => $remboursement,
+        ':id' => $id,
+    ]);
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => 'Réservation annulée — remboursement ' . number_format($remboursement, 0, '', ' ') . ' Ar (' . $pourcentage . ' %).',
+        'type' => 'succes',
+        'saisie' => [],
+        'dateJour' => $dateJourTexte,
+    ]);
+});
+
 Flight::start();
