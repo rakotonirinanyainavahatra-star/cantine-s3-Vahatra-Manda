@@ -11,10 +11,10 @@
 
 Une ligne par demande.
 
-| N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
-|---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
+| N°  | Date       | Outil  | Demande (résumé)            | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
+| --- | ---------- | ------ | --------------------------- | ------------------------------------------------ | ------------------ | -------------- |
+| 1   | 2026-12-18 | Claude | Corrige les regles R3 et R4 |                                                  |                    |                |
+| 2   |            |        |                             |                                                  |                    |                |
 
 ## Bilan personnel
 

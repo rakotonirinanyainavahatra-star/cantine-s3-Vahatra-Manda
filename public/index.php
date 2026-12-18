@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Cantine;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -27,7 +28,7 @@ Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
     $donnees = Flight::request()->data->getData();
 
-    $client = trim((string) ($donnees['client'] ?? ''));
+    $client = (string) ($donnees['client'] ?? '');
     $menu = (string) ($donnees['menu'] ?? '');
     $couvertsTexte = (string) ($donnees['couverts'] ?? '');
     $dateDebut = (string) ($donnees['date_debut'] ?? '');
@@ -43,7 +44,7 @@ Flight::route('POST /reserver', function () {
     ];
 
     // R1 : saisies correctes.
-    $longueurClient = mb_strlen($client);
+    $client = trim($client);
     $couvertsValides = preg_match('/\A[0-9]+\z/D', $couvertsTexte) === 1;
     $couverts = $couvertsValides ? (int) $couvertsTexte : 0;
 
@@ -51,9 +52,13 @@ Flight::route('POST /reserver', function () {
     $stmtMenu->execute([':code' => $menu]);
     $menuExiste = $stmtMenu->fetchColumn() !== false;
 
-    if ($longueurClient < 1 || $longueurClient > 40
-        || !$couvertsValides || $couverts < 1 || $couverts > 50
-        || !$menuExiste) {
+    if (mb_strlen($client) < 1
+        || mb_strlen($client) > 40
+        || !$couvertsValides
+        || $couverts < 1
+        || $couverts > 50
+        || !$menuExiste
+    ) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
@@ -65,18 +70,9 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
-    // R2 : dates correctes et durée au plus égale à cinq jours.
-    $parserDate = static function (string $texte): ?DateTimeImmutable {
-        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $texte);
-        if ($date === false || $date->format('Y-m-d') !== $texte) {
-            return null;
-        }
-        return $date;
-    };
-
-    $debut = $parserDate($dateDebut);
-    $fin = $parserDate($dateFin);
-
+    // R2 : dates valides, fin après début, durée maximale de cinq jours.
+    $debut = Cantine::dateValide($dateDebut);
+    $fin = Cantine::dateValide($dateFin);
     if ($debut === null || $fin === null) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
@@ -89,6 +85,7 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    $duree = Cantine::ecart($debut, $fin) + 1;
     if ($fin < $debut) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
@@ -100,9 +97,6 @@ Flight::route('POST /reserver', function () {
         ]);
         return;
     }
-
-    $ecartJours = (int) $debut->diff($fin)->format('%a');
-    $duree = $ecartJours + 1;
     if ($duree > 5) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
@@ -113,6 +107,48 @@ Flight::route('POST /reserver', function () {
             'dateJour' => $dateJour,
         ]);
         return;
+    }
+
+    $jour = Cantine::dateValide($dateJour);
+    if ($jour === null) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'R3 : la date du jour est invalide.',
+            'type' => 'erreur',
+            'saisie' => $saisie,
+            'dateJour' => $dateJour,
+        ]);
+        return;
+    }
+
+    // R3 : le premier jour doit être au moins à deux jours.
+    if (Cantine::ecart($jour, $debut) < 2) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'R3 : la réservation doit être faite au moins 2 jours avant le début.',
+            'type' => 'erreur',
+            'saisie' => $saisie,
+            'dateJour' => $dateJour,
+        ]);
+        return;
+    }
+
+    // R4 : vérifier chaque jour sans dépasser 120 couverts.
+    for ($i = 0; $i < $duree; $i++) {
+        $jourReserve = $debut->modify("+$i day")->format('Y-m-d');
+        if (Cantine::couvertsDejaReservés($pdo, $jourReserve) + $couverts > 120) {
+            Flight::render('accueil', [
+                'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+                'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+                'message' => 'R4 : la cuisine dépasse 120 couverts sur cette période.',
+                'type' => 'erreur',
+                'saisie' => $saisie,
+                'dateJour' => $dateJour,
+            ]);
+            return;
+        }
     }
 
     $insert = $pdo->prepare(<<<'SQL'
