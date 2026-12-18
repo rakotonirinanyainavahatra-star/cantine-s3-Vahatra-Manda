@@ -2,13 +2,13 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+|            | Nom et prénom                  | Numéro d'étudiant | Identifiant GitHub ou GitLab   |
+| ---------- | ------------------------------ | ----------------- | ------------------------------ |
+| Étudiant A | RANDRIANARIVELO Manda Narovana | ETU004713         | mandaarivelo3-design           |
+| Étudiant B | RAKOTONIRINA Vahatra Ny Aina   | ETU004833         | rakotonirinanyainavahatra-star |
 
 Adresse du dépôt public : 
-
+https://github.com/rakotonirinanyainavahatra-star/cantine-s3-Vahatra-Manda.git
 ---
 
 ## Aide-mémoire
