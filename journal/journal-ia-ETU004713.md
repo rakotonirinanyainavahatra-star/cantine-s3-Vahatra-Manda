@@ -13,7 +13,7 @@ Une ligne par demande.
 
 | N°  | Date       | Outil  | Demande (résumé)                         | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 | --- | ---------- | ------ | ---------------------------------------- | ------------------------------------------------ | ------------------ | -------------- |
-| 1   | 18/12/2026 | claude | aide pour lire les champs du formulaires | gardee car il y avait une erreur                 | oui                | 67ed8db        |
+| 1   | 18/12/2026 | claude | aide pour lire les champs du formulaires | gardee                                           | oui                | 67ed8db        |
 | 2   |            |        |                                          |                                                  |                    |                |
 
 ## Bilan personnel
